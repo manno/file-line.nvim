@@ -1,29 +1,41 @@
 # File-line
 
-### Plugin for vim to enable opening a file in a given line
+Neovim plugin for opening `file:line` targets directly.
 
-When you open a `file:line`, for instance when coping and pasting from an error from your
-compiler vim tries to open a file with a colon in its name.
+When Neovim receives a filename like `path/to/file:42`, it normally treats the whole string as
+the filename. This plugin rewrites that transient buffer into the real file and jumps to the
+requested line.
 
 Examples:
-  
-    vim index.html:20
-    vim app/models/user.rb:1337
 
-With this little script in your plugins folder if the stuff after the colon is a number and
-a file exists with the name especified before the colon vim will open this file and take you
-to the line you wished in the first place. 
+```sh
+nvim README.md:10
+nvim lua/file_line/init.lua:42
+```
 
-This script is licensed with GPLv3 and you can contribute to it on github at
-[github.com/bogado/file-line](https://github.com/bogado/file-line).
- 
-## Install details
+## What it does
 
-If you use `Bundle`, add this line to your `.vimrc`:
+- Supports `file:line`
+- Tolerates extra trailing `:...` text but ignores it
+- Preserves normal files unchanged
+- Avoids touching directories or empty buffer names
+- Updates the argument list so multi-file startup behaves sensibly
 
-    Bundle 'bogado/file-line'
-  
-And launch `:BundleInstall` in vim.
+This is now a Neovim-only, pure Lua implementation.
 
-Or just copy the file into your plugins path (`$HOME/.vim/plugin` under unixes).
+## Installation
 
+Install it with your plugin manager of choice. For example, with `lazy.nvim`:
+
+```lua
+{
+  "manno/file-line",
+}
+```
+
+Or place this repository on your `runtimepath`.
+
+## Notes
+
+- Column handling is intentionally not implemented.
+- The plugin is loaded automatically from `plugin/file_line.lua`.
